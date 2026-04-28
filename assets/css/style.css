@@ -1,0 +1,222 @@
+/* ============================================================
+   HR Dashboard — style.css
+   Responsive: Mobile / Tablet / Desktop
+   ============================================================ */
+
+/* ── Base ───────────────────────────────────────────────── */
+body {
+    font-family: 'Inter', sans-serif;
+    color: #333;
+    background-color: #f4f6f9;
+}
+
+.dashboard-container {
+    padding: 16px;
+    max-width: 1600px;
+    margin: auto;
+}
+
+/* ── Filter Card ────────────────────────────────────────── */
+.filter-card {
+    background-color: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    padding: 12px 15px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+/* Month Filter Container */
+#monthFilter {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+    gap: 4px;
+}
+#monthFilter::-webkit-scrollbar { height: 0px; display: none; } /* Hide scrollbar for clean look */
+
+.month-btn {
+    flex: 0 0 auto; /* Stop shrinking */
+    border: 1px solid #ced4da;
+    background-color: #fff;
+    color: #495057;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+    min-width: 48px;
+    cursor: pointer;
+    text-align: center;
+}
+.month-btn:hover  { background-color: #f8f9fa; border-color: #adb5bd; }
+.month-btn.active { background-color: #0d6efd; color: #fff; border-color: #0d6efd; font-weight: 600; box-shadow: 0 2px 4px rgba(13, 110, 253, 0.3); }
+
+/* ── KPI Cards ──────────────────────────────────────────── */
+.kpi-card {
+    background-color: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    padding: 12px 14px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    transition: box-shadow 0.2s;
+}
+.kpi-card:hover { box-shadow: 0 3px 10px rgba(0,0,0,0.10); }
+
+.kpi-title {
+    font-size: 0.7rem;
+    color: #6c757d;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.kpi-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #212529;
+    margin-bottom: 0;
+    line-height: 1.2;
+}
+
+/* ── Chart Cards ────────────────────────────────────────── */
+.chart-card {
+    background-color: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 16px;
+    height: 100%;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+.chart-card-title {
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #495057;
+}
+
+/* ── DataTable Container ────────────────────────────────── */
+.data-table-container {
+    background-color: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    padding: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+.table th {
+    font-size: 0.77rem;
+    color: #495057;
+    background-color: #f8f9fa;
+    font-weight: 600;
+    border-bottom: 2px solid #dee2e6;
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.table td {
+    font-size: 0.78rem;
+    vertical-align: middle;
+    color: #495057;
+    white-space: nowrap;
+}
+
+/* ============================================================
+   RESPONSIVE BREAKPOINTS
+   ============================================================ */
+
+/* ── XL Desktop (≥1400px) ───────────────────────────────── */
+@media (min-width: 1400px) {
+    .dashboard-container { padding: 20px 24px; }
+    .kpi-value            { font-size: 1.6rem; }
+}
+
+/* ── Large Desktop (≥1200px) ────────────────────────────── */
+@media (min-width: 1200px) {
+    .chart-card { padding: 18px; }
+}
+
+/* ── Tablet Landscape / Small Desktop (768px–1199px) ─────── */
+@media (max-width: 1199px) {
+    .kpi-value       { font-size: 1.25rem; }
+    .kpi-title       { font-size: 0.68rem; }
+    .dashboard-container { padding: 14px; }
+}
+
+/* ── Tablet Portrait (576px–767px) ─────────────────────── */
+@media (max-width: 767px) {
+    .dashboard-container { padding: 12px; }
+
+    /* Navbar Custom Toggler */
+    .navbar-toggler {
+        border: none;
+        padding: 6px 10px;
+        background-color: #f8f9fa;
+        border-radius: 8px;
+    }
+    .navbar-toggler:focus { box-shadow: none; background-color: #e9ecef; }
+
+    /* KPI: 2 columns on tablet */
+    .row.g-2.mb-3 > [class*="col-"] { flex: 0 0 50%; max-width: 50%; }
+    
+    .filter-card { padding: 12px; margin-bottom: 10px; }
+
+    .kpi-value  { font-size: 1.2rem; }
+    .kpi-title  { font-size: 0.65rem; }
+
+    .chart-card { padding: 14px; }
+}
+
+/* ── Mobile (< 576px) ───────────────────────────────────── */
+@media (max-width: 575px) {
+    .dashboard-container { padding: 10px; }
+
+    /* Month Selector Horizontal Scroll */
+    .filter-card:has(#monthFilter) { padding: 8px 10px; }
+    
+    .month-btn { font-size: 0.75rem; padding: 5px 10px; min-width: 42px; border-radius: 6px; }
+
+    /* KPI: 2 columns grid */
+    .row.g-2.mb-3 > [class*="col-"] { flex: 0 0 50%; max-width: 50%; }
+    
+    .kpi-card                     { padding: 12px; }
+    .kpi-value                    { font-size: 1.1rem; }
+    .kpi-title                    { font-size: 0.62rem; }
+
+    /* Filter dropdowns: 2 per row */
+    .filter-card .row.g-2 > [class*="col-"] { flex: 0 0 50%; max-width: 50%; }
+
+    .chart-card   { padding: 12px; margin-bottom: 12px; }
+    .chart-card-title { font-size: 0.82rem; }
+
+    .table th, .table td { font-size: 0.72rem; padding: 8px; }
+
+    /* Specific chart height for small screens */
+    #trendChart-wrap    { height: 190px !important; }
+    #plantChart-wrap     { height: 260px !important; }
+    #typeChart-wrap     { height: 260px !important; }
+    #functionChart-wrap { height: 240px !important; }
+}
+
+/* ── Print ──────────────────────────────────────────────── */
+@media print {
+    .filter-card, .month-btn, nav { display: none !important; }
+    .dashboard-container  { padding: 0; max-width: 100%; }
+    .chart-card, .kpi-card { box-shadow: none; border: 1px solid #ccc; }
+    .table th, .table td  { font-size: 0.7rem; }
+}
